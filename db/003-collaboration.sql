@@ -1,0 +1,17 @@
+ALTER TABLE proposals ADD COLUMN assigned_role text NOT NULL DEFAULT 'support' CHECK(assigned_role IN ('support','manager'));
+ALTER TABLE proposals ADD COLUMN review_state text NOT NULL DEFAULT 'review' CHECK(review_state IN ('review','awaiting_info'));
+ALTER TABLE proposals ADD COLUMN review_version integer NOT NULL DEFAULT 1;
+ALTER TABLE proposals ADD COLUMN amount_cents integer NOT NULL DEFAULT 0 CHECK(amount_cents>=0);
+ALTER TABLE proposals ADD COLUMN route_reason text NOT NULL DEFAULT '普通补发，由客服审核';
+ALTER TABLE proposals ADD COLUMN routing_policy text NOT NULL DEFAULT 'review-v1';
+ALTER TABLE proposals ADD COLUMN deadline_at timestamptz;
+ALTER TABLE proposals ADD COLUMN remind_at timestamptz;
+ALTER TABLE proposals ADD COLUMN reminded_at timestamptz;
+ALTER TABLE proposals ADD COLUMN overdue_at timestamptz;
+ALTER TABLE proposals ADD COLUMN info_question text;
+ALTER TABLE proposals ADD COLUMN info_answer text;
+UPDATE cases SET order_data=order_data || '{"unitPriceCents":9900}'::jsonb WHERE NOT order_data ? 'unitPriceCents';
+UPDATE proposals p SET amount_cents=p.quantity*(c.order_data->>'unitPriceCents')::integer FROM cases c WHERE c.id=p.case_id;
+UPDATE proposals SET assigned_role='manager',route_reason='补发金额达到 500 元，需主管审核' WHERE amount_cents>=50000 AND status='pending';
+UPDATE proposals SET deadline_at=now()+CASE WHEN assigned_role='manager' THEN interval '48 hours' ELSE interval '24 hours' END,remind_at=now()+CASE WHEN assigned_role='manager' THEN interval '24 hours' ELSE interval '12 hours' END WHERE status='pending';
+CREATE INDEX proposals_review_due ON proposals(deadline_at) WHERE status='pending';

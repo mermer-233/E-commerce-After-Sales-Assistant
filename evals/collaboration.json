@@ -1,0 +1,96 @@
+{
+  "version": "collaboration-v1",
+  "kind": "deterministic-business-regression",
+  "cases": [
+    {
+      "id": "COL-01",
+      "title": "金额边界：499.99 元客服，500 元主管，按补发数量计价",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-02",
+      "title": "普通方案持久化客服分流、金额及 24 小时期限",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-03",
+      "title": "高金额方案由主管审批，客服拒绝和批准都被阻止",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-04",
+      "title": "主管可以处理客服级方案，最终记录保留实际审核角色",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-05",
+      "title": "要求材料暂停计时，等待期间批准与拒绝均被阻止",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-06",
+      "title": "补充材料恢复原审核级别，并重建期限，不执行材料中的审批指令",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-07",
+      "title": "材料操作拒绝越级、未认证要求材料、跨会话访问",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-08",
+      "title": "旧页面版本无法审批、重复提交材料不会重复改变状态",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-09",
+      "title": "提前提醒只记录一次，方案保持待审",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-10",
+      "title": "客服超时只升级一次，原客服无权处理升级后的方案",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-11",
+      "title": "主管超时只提醒一次，不自动批准拒绝或重复升级",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-12",
+      "title": "等待材料时不升级，已完成方案不触发提醒",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-13",
+      "title": "并发主管审批只扣一次库存，只生成一份凭证",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-14",
+      "title": "材料请求与批准并发只允许一个状态转换成功",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-15",
+      "title": "多轮材料往返保留历史，主管不能绕过库存与政策复核",
+      "file": "collaboration.test.ts"
+    },
+    {
+      "id": "COL-16",
+      "title": "客服口令不能获得主管身份，两种口令必须独立",
+      "file": "reviewer-auth.test.ts"
+    },
+    {
+      "id": "COL-17",
+      "title": "审核身份绑定工单会话，修改角色或签名会被拒绝",
+      "file": "reviewer-auth.test.ts"
+    },
+    {
+      "id": "COL-18",
+      "title": "审核身份一小时后失效",
+      "file": "reviewer-auth.test.ts"
+    }
+  ]
+}
